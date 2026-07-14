@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b8m3k3p7g5x2n"]
+
+[ext_resource type="PackedScene" uid="uid://c6lpcx1yl84rf" path="res://map.glb" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://dgd76jo8w4sy2" path="res://Idle.fbx" id="2_character"]
+[ext_resource type="Script" uid="uid://6t15ldsa1qx" path="res://scripts/third_person_camera.gd" id="3_camera_script"]
+[ext_resource type="Script" uid="uid://cv6ccmw2bkcbk" path="res://scripts/character_pose.gd" id="4_character_pose"]
+[ext_resource type="Script" uid="uid://c828heefp55gd" path="res://scripts/body_follow.gd" id="5_body_follow"]
+[ext_resource type="Script" uid="uid://be4cea66jojih" path="res://scripts/body_tilt.gd" id="6_body_tilt"]
+[ext_resource type="Script" uid="uid://cqi00hwir2suu" path="res://scripts/weight_transfer.gd" id="7_weight_transfer"]
+[ext_resource type="Script" uid="uid://ckd5bustwmmjy" path="res://scripts/center_of_mass.gd" id="8_center_of_mass"]
+[ext_resource type="Script" uid="uid://c5ntumdiw3yy5" path="res://scripts/support_polygon.gd" id="9_support_polygon"]
+[ext_resource type="Script" uid="uid://34d2ls56k1ef" path="res://scripts/com_body_control.gd" id="10_com_body_control"]
+[ext_resource type="Script" uid="uid://co5twxhtpnbt6" path="res://scripts/stability_detector.gd" id="11_stability_detector"]
+[ext_resource type="Script" uid="uid://bod1e53qc4k7w" path="res://scripts/stability_recovery.gd" id="12_stability_recovery"]
+[ext_resource type="Script" uid="uid://cyeo0jx4y8rj7" path="res://scripts/fall_detector.gd" id="13_fall_detector"]
+[ext_resource type="Script" uid="uid://bfmodoyo8vbp5" path="res://scripts/ragdoll.gd" id="14_ragdoll"]
+
+[node name="Main" type="Node3D" unique_id=1995285894]
+
+[node name="Map" parent="." unique_id=1610597885 instance=ExtResource("1_map")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04823208, -10.0900955, -0.22641067)
+
+[node name="Character" parent="." unique_id=148231443 instance=ExtResource("2_character")]
+script = ExtResource("4_character_pose")
+
+[node name="BodyFollow" type="Node3D" parent="Character" unique_id=1073132921]
+script = ExtResource("5_body_follow")
+
+[node name="BodyTilt" type="Node3D" parent="Character" unique_id=1981870054]
+script = ExtResource("6_body_tilt")
+
+[node name="WeightTransfer" type="Node" parent="Character" unique_id=2023006350]
+script = ExtResource("7_weight_transfer")
+
+[node name="CenterOfMass" type="Node3D" parent="Character" unique_id=1703096317]
+script = ExtResource("8_center_of_mass")
+
+[node name="SupportPolygon" type="Node3D" parent="Character" unique_id=910531001]
+script = ExtResource("9_support_polygon")
+
+[node name="COMBodyControl" type="Node3D" parent="Character" unique_id=1808061837]
+script = ExtResource("10_com_body_control")
+
+[node name="StabilityDetector" type="Node3D" parent="Character" unique_id=387260834]
+script = ExtResource("11_stability_detector")
+
+[node name="StabilityRecovery" type="Node3D" parent="Character" unique_id=930278820]
+script = ExtResource("12_stability_recovery")
+
+[node name="FallDetector" type="Node3D" parent="Character" unique_id=1422830589]
+script = ExtResource("13_fall_detector")
+
+[node name="Ragdoll" type="Node3D" parent="Character" unique_id=2005784988]
+script = ExtResource("14_ragdoll")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=386046157]
+transform = Transform3D(0.866, 0.25, 0.433, 0, 0.866, -0.5, -0.5, 0.433, 0.75, 50, 50, 50)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1540004438]
+transform = Transform3D(-0.00813575, 0, -0.9999669, 0, 1, 0, 0.9999669, 0, -0.00813575, -3.5739586, 1.1178646, -0.08111131)
+fov = 60.0
+script = ExtResource("3_camera_script")
